@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirrors — Content Map & Website Flow</title>
+<style>
+:root{
+  --bg:#070812;--panel:#0e1020;--panel2:#13162a;--ink:#f3f0e8;--muted:#9a9bb4;
+  --line:#292c45;--cyan:#34d6e9;--gold:#d9ad3c;--violet:#9b7df5;--pink:#ed467a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 0%,#14172b 0,transparent 34%),var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.shell{width:min(1460px,calc(100% - 48px));margin:auto}
+header{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font:italic clamp(42px,7vw,84px)/.95 Georgia,serif;margin:14px 0 18px}
+.lede{max-width:760px;color:var(--muted);font-size:18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.button{display:inline-block;text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:999px;background:#0c0e1b;color:#d9d9e8}
+.button:hover{border-color:var(--cyan)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,8,18,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .shell{display:flex;gap:22px;overflow:auto;padding-top:13px;padding-bottom:13px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px}
+nav a:hover{color:var(--ink)}
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+h2{font:italic 38px/1.1 Georgia,serif;margin-bottom:10px}
+.section-intro{color:var(--muted);max-width:760px;margin-bottom:28px}
+.route{display:grid;grid-template-columns:190px 48px minmax(230px,1fr) 48px minmax(250px,1.35fr) 48px minmax(210px,1fr);align-items:stretch;gap:0}
+.node{border:1px solid var(--line);background:linear-gradient(145deg,var(--panel2),var(--panel));padding:22px;border-radius:14px;min-height:138px}
+.node small,.card small{display:block;color:var(--muted);font-size:11px;letter-spacing:.17em;text-transform:uppercase;margin-bottom:8px}
+.node h3{font:italic 24px/1.1 Georgia,serif;margin-bottom:8px}
+.node p{color:var(--muted);font-size:13px;margin-bottom:0}
+.arrow{display:flex;align-items:center;justify-content:center;color:#626681;font-size:24px}
+.split{display:grid;gap:12px}
+.split .node{min-height:auto}
+.path-a{box-shadow:inset 3px 0 var(--cyan)}
+.path-b{box-shadow:inset 3px 0 var(--pink)}
+.branch{margin-top:22px;padding:20px;border:1px dashed #3b3e5c;border-radius:14px;color:var(--muted)}
+.branch strong{color:var(--ink)}
+.toc{counter-reset:item;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.toc-card,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.toc-card{display:flex;gap:15px}
+.toc-card::before{counter-increment:item;content:counter(item,decimal-leading-zero);color:#646982;font:13px/1.5 ui-monospace,monospace}
+.toc-card h3{font:italic 22px/1.2 Georgia,serif;margin:0 0 6px}
+.toc-card p{font-size:13px;color:var(--muted);margin:0}
+.mirror-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mirror{position:relative;overflow:hidden}
+.mirror::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--accent)}
+.mirror h3{font:italic 27px/1 Georgia,serif;margin-bottom:8px}
+.mirror .promise{color:var(--muted);min-height:48px}
+.listing{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.listing li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.listing span{color:var(--muted);font-size:12px}
+.ending{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ending h3{font:italic 25px/1.1 Georgia,serif}
+.language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quote{font:italic 21px/1.45 Georgia,serif;color:#e7e3db}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);font-size:11px}
+.decision{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.decision ol{margin:0;padding-left:22px;color:var(--muted)}
+.decision li{padding:7px 0}
+.note{border-left:3px solid var(--gold)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare-col{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.compare-head{padding:22px 24px;border-bottom:1px solid var(--line)}
+.compare-head h3{font:italic 29px/1.1 Georgia,serif;margin:4px 0 8px}
+.compare-head p{color:var(--muted);margin:0}
+.compare-col.current .compare-head{box-shadow:inset 4px 0 #676b84}
+.compare-col.proposed .compare-head{box-shadow:inset 4px 0 var(--cyan)}
+.sequence{list-style:none;margin:0;padding:12px 24px 22px;counter-reset:sequence}
+.sequence li{counter-increment:sequence;display:grid;grid-template-columns:32px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sequence li:last-child{border-bottom:0}
+.sequence li::before{content:counter(sequence,decimal-leading-zero);color:#646982;font:12px/1.8 ui-monospace,monospace}
+.sequence strong{display:block;font-weight:600}
+.sequence span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.comparison-table{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.compare-row{display:grid;grid-template-columns:190px 1fr 1fr;border-bottom:1px solid var(--line)}
+.compare-row:last-child{border-bottom:0}
+.compare-row>div{padding:15px 18px;border-right:1px solid var(--line)}
+.compare-row>div:last-child{border-right:0}
+.compare-row.header{background:#111426;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.compare-row .criterion{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.placement{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.place-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px}
+.place-card b{display:block;color:var(--cyan);font:12px ui-monospace,monospace;margin-bottom:6px}
+.place-card strong{display:block;margin-bottom:5px}
+.place-card span{color:var(--muted);font-size:12px}
+footer{padding:34px 0 64px;color:var(--muted)}
+@media(max-width:1050px){.route{grid-template-columns:1fr}.arrow{height:42px;transform:rotate(90deg)}.mirror-grid{grid-template-columns:repeat(2,1fr)}.toc{grid-template-columns:repeat(2,1fr)}.placement{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.compare-grid{grid-template-columns:1fr}.compare-row{grid-template-columns:1fr}.compare-row>div{border-right:0;border-bottom:1px solid var(--line)}.compare-row>div:last-child{border-bottom:0}}
+@media(max-width:680px){.shell{width:min(100% - 28px,1460px)}.toc,.mirror-grid,.ending,.language-grid,.decision,.placement{grid-template-columns:1fr}header{padding-top:38px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="eyebrow">Working editorial map · current website</div>
+    <h1>Mirrors, organized.</h1>
+    <p class="lede">A neutral inventory of the language and the visitor journey as they exist now. Nothing here proposes final copy. This is the table where we decide what stays, what moves, what merges, and what is still missing.</p>
+    <div class="toolbar">
+      <a class="button" href="mirrors-2.html" target="_blank">Open current website ↗</a>
+      <a class="button" href="mirrors-2.html?pure=1" target="_blank">Open pure-flow version ↗</a>
+      <a class="button" href="#flow">See website flow</a>
+      <a class="button" href="#content">See all content</a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="shell">
+    <a href="#comparison">00 · Current vs recommended</a>
+    <a href="#flow">01 · Flow</a>
+    <a href="#toc">02 · Table of contents</a>
+    <a href="#content">03 · Four Mirrors</a>
+    <a href="#ending">04 · Premise, rituals, manifesto</a>
+    <a href="#language">05 · Language roles</a>
+    <a href="#decisions">06 · Decisions</a>
+  </div>
+</nav>
+
+<main>
+<section id="comparison">
+  <div class="shell">
+    <div class="eyebrow">00 · Architecture recommendation</div>
+    <h2>Current structure beside a clearer narrative spine</h2>
+    <p class="section-intro">The recommendation keeps every strong content family. It changes when the visitor meets each one, removes the premature either/or choice, and turns the Four Mirrors into the site's central navigation system.</p>
+    <div class="compare-grid">
+      <article class="compare-col current">
+        <div class="compare-head">
+          <small>Current table of contents</small>
+          <h3>Two beginnings, two endings</h3>
+          <p>The visitor chooses before they understand the framework, and each path withholds half of the core story.</p>
+        </div>
+        <ol class="sequence">
+          <li><div><strong>Enter the mirror</strong><span>Atmospheric gate.</span></div></li>
+          <li><div><strong>Two entries. One truth.</strong><span>Immediate choice: Premise or Manifesto.</span></div></li>
+          <li><div><strong>Path I: Four Mirrors</strong><span>Overview carousel with optional deep dives.</span></div></li>
+          <li><div><strong>Path I ending: Premise</strong><span>The site's reason for existing arrives late.</span></div></li>
+          <li><div><strong>Path II: Rituals</strong><span>Practice appears before the framework is understood.</span></div></li>
+          <li><div><strong>Path II ending: Manifesto</strong><span>Strong philosophical close, but isolated from Path I.</span></div></li>
+          <li><div><strong>Loop to hub</strong><span>No defined next action.</span></div></li>
+        </ol>
+      </article>
+
+      <article class="compare-col proposed">
+        <div class="compare-head">
+          <small>Recommended table of contents</small>
+          <h3>One spine, four optional depths</h3>
+          <p>Every visitor understands the premise, sees the framework, chooses their relevant Mirror, receives a practice, and reaches one memorable close.</p>
+        </div>
+        <ol class="sequence">
+          <li><div><strong>Enter the mirror</strong><span>Keep the current cinematic invitation.</span></div></li>
+          <li><div><strong>The Premise</strong><span>Explain the execution gap and establish “You are the algorithm.”</span></div></li>
+          <li><div><strong>The Four Mirrors</strong><span>Present the complete framework and its four dimensions.</span></div></li>
+          <li><div><strong>Choose your mirror</strong><span>Repurpose the current hub after the framework: “Where are you being reflected today?”</span></div></li>
+          <li><div><strong>Mirror deep dive</strong><span>Psychology, Emotionality, Mentality, or Spirituality; each follows one consistent teaching template.</span></div></li>
+          <li><div><strong>Rituals</strong><span>Translate insight into before-open and after-close behavior.</span></div></li>
+          <li><div><strong>Manifesto</strong><span>Unify belief and memory: “The market does not break you. It reveals you.”</span></div></li>
+          <li><div><strong>Next step</strong><span>Add one intentional action: begin a reflection, receive a journal, or enter the space.</span></div></li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="comparison-table">
+      <div class="compare-row header"><div>Question</div><div>Current placement</div><div>Recommended placement</div></div>
+      <div class="compare-row"><div class="criterion">Why does this exist?</div><div>The answer appears at the end of Path I.</div><div>Place the Premise immediately after entry so the visitor understands the value before choosing anything.</div></div>
+      <div class="compare-row"><div class="criterion">What is the framework?</div><div>Only visitors who choose Path I see the Four Mirrors.</div><div>Make the Four Mirrors the shared center of the site; every visitor should see them.</div></div>
+      <div class="compare-row"><div class="criterion">Where should choice happen?</div><div>Before the visitor understands either option.</div><div>After the Four Mirrors, when the visitor can recognize their own current need.</div></div>
+      <div class="compare-row"><div class="criterion">Where does practice belong?</div><div>On a separate philosophy path.</div><div>After insight and teaching, where Rituals become the behavioral translation of the framework.</div></div>
+      <div class="compare-row"><div class="criterion">How should it end?</div><div>Two different endings that loop back to the hub.</div><div>One manifesto close followed by one explicit next action.</div></div>
+    </div>
+
+    <div class="placement">
+      <article class="place-card"><b>PAGE 01</b><strong>Entry</strong><span>Mood and invitation only. Keep it brief.</span></article>
+      <article class="place-card"><b>PAGE 02</b><strong>Premise</strong><span>Problem, promise, audience, and credibility.</span></article>
+      <article class="place-card"><b>PAGE 03</b><strong>Four Mirrors</strong><span>Framework overview plus four diagnostic scenarios.</span></article>
+      <article class="place-card"><b>PAGE 04</b><strong>Choose Your Mirror</strong><span>Self-selection based on what the trader is experiencing now.</span></article>
+      <article class="place-card"><b>PAGES 05A–D</b><strong>Deep Dives</strong><span>One consistent subpage template for each Mirror.</span></article>
+      <article class="place-card"><b>PAGE 06</b><strong>Rituals</strong><span>Action layer: before, during, and after the session.</span></article>
+      <article class="place-card"><b>PAGE 07</b><strong>Manifesto</strong><span>Emotional and philosophical resolution.</span></article>
+      <article class="place-card"><b>PAGE 08</b><strong>Next Step</strong><span>A deliberate invitation—not an automatic loop.</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="shell">
+    <div class="eyebrow">01 · Website flow</div>
+    <h2>The current visitor journey</h2>
+    <p class="section-intro">The site is a cinematic slide experience with one shared entrance, a two-path choice, four optional deep dives, and two different endings.</p>
+    <div class="route">
+      <article class="node">
+        <small>Gate</small>
+        <h3>Enter the mirror.</h3>
+        <p>Invitation: stop looking only at the chart and look at yourself.</p>
+      </article>
+      <div class="arrow">→</div>
+      <article class="node">
+        <small>Hub</small>
+        <h3>Two entries. One truth.</h3>
+        <p>The visitor chooses between the execution gap and the manifesto.</p>
+      </article>
+      <div class="arrow">→</div>
+      <div class="split">
+        <article class="node path-a">
+          <small>Path I · inquiry</small>
+          <h3>The Premise &amp; The Gap</h3>
+          <p>Currently opens the Four Mirrors before reaching the premise statistics.</p>
+        </article>
+        <article class="node path-b">
+          <small>Path II · philosophy</small>
+          <h3>A Manifesto</h3>
+          <p>Currently opens Rituals before reaching the manifesto statement.</p>
+        </article>
+      </div>
+      <div class="arrow">→</div>
+      <div class="split">
+        <article class="node path-a">
+          <small>Path I sequence</small>
+          <h3>Four Mirrors → Premise</h3>
+          <p>Psychology, Emotionality, Mentality, Spirituality, then “You are the algorithm.”</p>
+        </article>
+        <article class="node path-b">
+          <small>Path II sequence</small>
+          <h3>Rituals → Manifesto</h3>
+          <p>Before/after-session practices, then “The market does not break you. It reveals you.”</p>
+        </article>
+      </div>
+    </div>
+    <div class="branch"><strong>Optional branches from Four Mirrors:</strong> each Mirror opens a dedicated deep dive, then returns the visitor to the Four Mirrors carousel. Reaching the end of either primary path cycles back to the choice hub.</div>
+  </div>
+</section>
+
+<section id="toc">
+  <div class="shell">
+    <div class="eyebrow">02 · Table of contents</div>
+    <h2>Every current page-level experience</h2>
+    <p class="section-intro">These are the site's conceptual “pages,” even though they are technically slides within one HTML document.</p>
+    <div class="toc">
+      <article class="toc-card"><div><h3>Entry Gate</h3><p>“Enter the mirror.”</p></div></article>
+      <article class="toc-card"><div><h3>Choice Hub</h3><p>Premise &amp; Gap or Manifesto.</p></div></article>
+      <article class="toc-card"><div><h3>Four Mirrors</h3><p>One overview carousel with four dimensions of the trader.</p></div></article>
+      <article class="toc-card"><div><h3>Psychology</h3><p>Five-part deep dive into patterns, bias, loss, identity, and consistency.</p></div></article>
+      <article class="toc-card"><div><h3>Emotionality</h3><p>Five-part deep dive into fear, greed, the body, recovery, and euphoria.</p></div></article>
+      <article class="toc-card"><div><h3>Mentality</h3><p>Four-part deep dive into process, preparation, adaptability, and patience.</p></div></article>
+      <article class="toc-card"><div><h3>Spirituality</h3><p>Five-part deep dive into surrender, presence, resilience, inquiry, and ritual.</p></div></article>
+      <article class="toc-card"><div><h3>The Premise</h3><p>The P&amp;L as a lagging indicator; the trader as the algorithm.</p></div></article>
+      <article class="toc-card"><div><h3>Rituals</h3><p>Four practices before the open and four after the close.</p></div></article>
+      <article class="toc-card"><div><h3>Manifesto</h3><p>“The market does not break you. It reveals you.”</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="content">
+  <div class="shell">
+    <div class="eyebrow">03 · The content engine</div>
+    <h2>The Four Mirrors and their listings</h2>
+    <p class="section-intro">Each Mirror currently contains an overview, a reflection scenario, and a set of deeper teachings.</p>
+    <div class="mirror-grid">
+      <article class="card mirror" style="--accent:var(--cyan)">
+        <small>Mirror I · Your patterns</small><h3>Psychology</h3>
+        <p class="promise">The operating system beneath every decision.</p>
+        <ul class="listing">
+          <li>Pattern Recognition <span>Self-audit</span></li>
+          <li>Cognitive Bias <span>Awareness</span></li>
+          <li>Loss Aversion <span>Risk</span></li>
+          <li>Identity <span>Detachment</span></li>
+          <li>Consistency <span>Process</span></li>
+        </ul>
+      </article>
+      <article class="card mirror" style="--accent:var(--gold)">
+        <small>Mirror II · Your nervous system</small><h3>Emotionality</h3>
+        <p class="promise">The data layer beneath every decision.</p>
+        <ul class="listing">
+          <li>Fear <span>Sizing</span></li>
+          <li>Greed <span>Discipline</span></li>
+          <li>The Body <span>Somatic awareness</span></li>
+          <li>Recovery <span>Reset rituals</span></li>
+          <li>Euphoria <span>State management</span></li>
+        </ul>
+      </article>
+      <article class="card mirror" style="--accent:var(--violet)">
+        <small>Mirror III · Your structure</small><h3>Mentality</h3>
+        <p class="promise">The architecture you impose on chaos.</p>
+        <ul class="listing">
+          <li>Process <span>Framework</span></li>
+          <li>Pre-Session <span>Preparation</span></li>
+          <li>Flexibility <span>Adaptability</span></li>
+          <li>Long Game <span>Patience</span></li>
+        </ul>
+      </article>
+      <article class="card mirror" style="--accent:var(--pink)">
+        <small>Mirror IV · Your relationship to control</small><h3>Spirituality</h3>
+        <p class="promise">The relationship between you and the unknown.</p>
+        <ul class="listing">
+          <li>Surrender <span>Non-attachment</span></li>
+          <li>Presence <span>Present execution</span></li>
+          <li>Equanimity <span>Resilience</span></li>
+          <li>The Teacher <span>Inquiry</span></li>
+          <li>Ritual <span>Practice</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ending">
+  <div class="shell">
+    <div class="eyebrow">04 · Supporting and closing content</div>
+    <h2>Premise, rituals, and manifesto</h2>
+    <div class="ending">
+      <article class="card">
+        <small>The premise &amp; the gap</small><h3>You are the algorithm.</h3>
+        <ul class="listing">
+          <li>Retail traders lose <span>90%</span></li>
+          <li>New facts required <span>0</span></li>
+          <li>Mirrors the market holds <span>4</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <small>Rituals &amp; the space</small><h3>Not a signal service.</h3>
+        <ul class="listing">
+          <li>Before the open <span>4 practices</span></li>
+          <li>After the close <span>4 practices</span></li>
+          <li>Audience <span>Futures · Options · All</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <small>Manifesto</small><h3>Mirrors.</h3>
+        <p class="quote">“The market does not break you. It reveals you.”</p>
+        <div class="meta"><span class="pill">Futures</span><span class="pill">Options</span><span class="pill">Everyone who meets the tape</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="language">
+  <div class="shell">
+    <div class="eyebrow">05 · Language roles</div>
+    <h2>What the current copy is trying to do</h2>
+    <p class="section-intro">This separates the language by job. It will help us stop one paragraph from trying to be philosophy, proof, instruction, and poetry all at once.</p>
+    <div class="language-grid">
+      <article class="card"><small>Invitation</small><p class="quote">“The market has been waiting for you to look. Not at the chart. At yourself.”</p><div class="meta"><span class="pill">Entry</span><span class="pill">Mood</span><span class="pill">Curiosity</span></div></article>
+      <article class="card"><small>Central thesis</small><p class="quote">“Your P&amp;L is a lagging indicator of what's going on in you.”</p><div class="meta"><span class="pill">Premise</span><span class="pill">Positioning</span></div></article>
+      <article class="card"><small>Diagnostic language</small><p class="quote">Revenge trades, moved stops, skipped plans, and the need to be right.</p><div class="meta"><span class="pill">Recognition</span><span class="pill">Scenarios</span></div></article>
+      <article class="card"><small>Instructional language</small><p class="quote">Name the mirror. Write the plan. Define the worst case. Set the closing condition.</p><div class="meta"><span class="pill">Practice</span><span class="pill">Action</span></div></article>
+      <article class="card"><small>Authority language</small><p class="quote">Claims about bias, neuroscience, somatic timing, dopamine, loss aversion, and trader behavior.</p><div class="meta"><span class="pill">Evidence needed</span><span class="pill">Credibility</span></div></article>
+      <article class="card"><small>Manifesto language</small><p class="quote">“The market does not break you. It reveals you.”</p><div class="meta"><span class="pill">Belief</span><span class="pill">Memory</span><span class="pill">Close</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="shell">
+    <div class="eyebrow">06 · Our next editorial decisions</div>
+    <h2>What we should decide before rewriting</h2>
+    <div class="decision">
+      <article class="card">
+        <small>Sequence</small>
+        <ol>
+          <li>Should “The Premise &amp; The Gap” lead directly to the premise, or continue leading to the Four Mirrors?</li>
+          <li>Should “A Manifesto” lead directly to the manifesto, or continue leading to the rituals first?</li>
+          <li>Are the Four Mirrors four equal pillars, or is there a deliberate learning order?</li>
+          <li>Should every visitor eventually see both primary paths, or can either path stand alone?</li>
+          <li>What is the desired final action: reflect, journal, join, subscribe, book, or simply return?</li>
+        </ol>
+      </article>
+      <article class="card note">
+        <small>Content health check</small>
+        <p>The site currently has a strong philosophy and many compelling lines. What it does not yet have is an explicit promise, a defined offer, evidence for factual claims, a clear audience boundary, or a final call to action. Those are the major content gaps to feed after the structure is settled.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="shell">Mirrors · content map · prepared from the current working website</div></footer>
+</body>
+</html>
